@@ -1,0 +1,23 @@
+<h1>CodeViva</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <textarea name="code" rows="10" cols="60">{{ code }}</textarea>
+    <br>
+    <button type="submit">Submit</button>
+</form>
+
+<div style="white-space: pre-wrap;">{{ questions }}</div>
+
+{% if questions %}
+<form method="post">
+    {% csrf_token %}
+    <textarea name="code" hidden>{{ code }}</textarea>
+    <textarea name="questions" hidden>{{ questions }}</textarea>
+    <textarea name="answer" rows="6" cols="60"></textarea>
+    <br>
+    <button type="submit">Check my answer</button>
+</form>
+{% endif %}
+
+<div style="white-space: pre-wrap;">{{ feedback }}</div>
