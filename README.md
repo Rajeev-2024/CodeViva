@@ -1,7 +1,7 @@
 # CodeViva
 Practise explaining your own code. Paste a snippet, answer interview questions and get AI feedback.
 
-**Live demo:** paste-your-render-link-here
+**Live demo:** https://codeviva-ii5w.onrender.com
 
 ## Features
 - 3 questions about your code, and more on request
