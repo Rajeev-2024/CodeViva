@@ -1,23 +1,88 @@
-<h1>CodeViva</h1>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeViva | AI code interview practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'viva/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="logo"><span class="logo-mark">&lt;/&gt;</span> CodeViva</a>
+    </header>
 
-<form method="post">
-    {% csrf_token %}
-    <textarea name="code" rows="10" cols="60">{{ code }}</textarea>
-    <br>
-    <button type="submit">Submit</button>
-</form>
+    <section class="hero">
+        <h1>Can you <span>explain</span> your own code?</h1>
+        <p>Paste a snippet, answer interview questions about it and get clear AI feedback.</p>
+    </section>
 
-<div style="white-space: pre-wrap;">{{ questions }}</div>
+    <main class="layout">
+        <form method="post" class="panel editor">
+            {% csrf_token %}
+            <div class="panel-head">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="file">your_code.py</span>
+            </div>
+            <textarea name="code" class="code" spellcheck="false" placeholder="# Paste your Python code here" required>{{ code }}</textarea>
+            <div class="panel-foot">
+                <button type="submit" class="btn primary">Generate questions</button>
+                <a href="/" class="btn ghost">+ New Code</a>
+            </div>
+        </form>
 
-{% if questions %}
-<form method="post">
-    {% csrf_token %}
-    <textarea name="code" hidden>{{ code }}</textarea>
-    <textarea name="questions" hidden>{{ questions }}</textarea>
-    <textarea name="answer" rows="6" cols="60"></textarea>
-    <br>
-    <button type="submit">Check my answer</button>
-</form>
-{% endif %}
+        <div class="column">
+            {% if questions %}
+            <section class="panel">
+                <div class="panel-head"><span class="badge">1</span><h2>Interview questions</h2></div>
+                <div class="content">{{ questions }}</div>
+            </section>
 
-<div style="white-space: pre-wrap;">{{ feedback }}</div>
+            <form method="post" class="panel">
+                {% csrf_token %}
+                <textarea name="code" hidden>{{ code }}</textarea>
+                <textarea name="questions" hidden>{{ questions }}</textarea>
+                <div class="panel-head"><span class="badge">2</span><h2>Your answer</h2></div>
+                <textarea name="answer" class="answer" placeholder="1. ...&#10;2. ...&#10;3. ..." required></textarea>
+                <div class="panel-foot">
+                    <button type="submit" class="btn primary">Check my answer</button>
+                    <button type="submit" name="more" class="btn ghost" formnovalidate>More questions</button>
+                </div>
+            </form>
+            {% else %}
+            <section class="panel">
+                <div class="panel-head"><h2>How it works</h2></div>
+                <ol class="steps">
+                    <li><b>Paste your code</b><span>Any function or small program.</span></li>
+                    <li><b>Answer 3 questions</b><span>Explain it as you would in an interview.</span></li>
+                    <li><b>Improve</b><span>See what is missing and how to say it.</span></li>
+                </ol>
+            </section>
+            {% endif %}
+
+            {% if feedback %}
+            <section class="panel feedback" id="feedback">
+                <div class="panel-head"><span class="badge">3</span><h2>Feedback</h2></div>
+                <div class="content">{{ feedback }}</div>
+            </section>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>Built with Django and an LLM. AI feedback can be wrong, so verify it.</footer>
+
+    <script>
+        // Show a "working" state while the AI replies
+        document.querySelectorAll("form").forEach(function (form) {
+            form.addEventListener("submit", function (event) {
+                if (event.submitter) event.submitter.classList.add("loading");
+            });
+        });
+        // Jump to the feedback when it arrives
+        var feedback = document.getElementById("feedback");
+        if (feedback) feedback.scrollIntoView({ behavior: "smooth" });
+    </script>
+</body>
+</html>
